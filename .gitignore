@@ -1,0 +1,7 @@
+*~
+.loko
+.libraries-checked
+.check-libraries/
+.bench/
+tests/.out/
+examples/output_files_directory/

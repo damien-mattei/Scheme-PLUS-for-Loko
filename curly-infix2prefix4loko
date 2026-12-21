@@ -1,0 +1,8 @@
+#!/bin/sh
+# The parser of Scheme+ for Loko Scheme (SRFI 105) , run by loko --program :
+#   curly-infix2prefix4loko [--verbose] program+.scm > program.sps
+# LOKO : the Loko Scheme to use (by default the one of make , written in .loko)
+# (a compiled parser needs -feval , and Loko 0.13.1 fails to compile the library (SRFI-105 annot+) with -feval)
+D=$(cd "$(dirname "$0")" && pwd)
+LOKO=${LOKO:-$(cat "$D/.loko" 2>/dev/null || echo loko)}
+LOKO_LIBRARY_PATH="$D${LOKO_LIBRARY_PATH:+:$LOKO_LIBRARY_PATH}" exec "$LOKO" --program "$D/curly-infix2prefix4loko.sps" "$@"
